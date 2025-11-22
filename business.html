@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Business Directory</title>
+    
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .tips-grid .card .card-icon {
+            width: 200px;
+            height: 150px;
+            border-radius: 10%;
+            margin-bottom: 10px;
+            object-fit: cover; /* This prevents your images from stretching */
+        }
+    </style>
+</head>
+
+<body>
+    <input type="checkbox" id="theme-toggle">
+    <div class="page-wrapper">
+        <header class="navbar">
+            <div class="container">
+                <a href="/home.html" class="logo">
+                    <img src="/Images/Logo.png" alt="GreenGround Logo">
+                </a>
+                
+                <div class="nav-right">
+                    <nav class="nav-links">
+                        <ul>
+                            <li><a href="/home.html">Home</a></li>
+                            <li><a href="/news.html">News</a></li>
+                            <li><a href="/events.html">Events</a></li>
+                            <li><a href="/business.html" class="nav-active">Business</a></li>
+                            <li><a href="/centre.html">Centre</a></li>
+                            <li><a href="/contact.html">Contact</a></li>
+                        </ul>
+                    </nav>
+                    <div class="theme-switch">
+                        <label for="theme-toggle" class="slider"></label>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <main>
+            <section class="hero" style="background-image: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)),  url('/Images/BusinessBanner.jpg'); background-position: center top 100%;">                
+                <div class="hero-content">
+                    <h1>Local Green Businesses</h1>
+                    <p>Support the local partners driving sustainability in our community.</p>
+                    <a href="#directory" class="btn btn-primary">Explore Business</a>
+                </div>
+            </section>
+
+            <section class="tips" id="directory">
+                <div class="container">
+                    <h2>Business Directory</h2>
+                    <div class="tips-grid">
+                        <article class="card">
+                            <img src="/Images/RecyclingBusiness.png" alt="Recycle Icon" class="card-icon">
+                            <h3>rePLANET</h3>
+                            <p style="font-weight: 600; color: var(--dark-green);">
+                                Type: Recycling Center
+                            </p>
+                            <p>
+                                Collects recyclables weekly.<br>
+                                <strong>Location:</strong> 123 Green Way, City<br>
+                                <strong>Phone:</strong> 0300-1112233
+                            </p>
+                            <a href="tel:03001112233" class="btn btn-secondary">Contact EcoBin</a>
+                        </article>
+
+                        <article class="card">
+                            <img src="/Images/Mart.png" alt="Organic Store Icon" class="card-icon">
+                            <h3>Green Basket Mart</h3>
+                            <p style="font-weight: 600; color: var(--dark-green);">
+                                Type: Organic Store
+                            </p>
+                            <p>
+                                Sells organic fruits and vegetables.<br>
+                                <strong>Location:</strong> 143 Green Way, City<br>
+                                <strong>Phone:</strong> 0300-9876543
+                            </p>
+                            <a href="tel:03009876543" class="btn btn-secondary">Contact The Mart</a>
+                        </article>
+
+                        <article class="card">
+                            <img src="/Images/KamalEnergy.png" alt="Solar Icon" class="card-icon" style="object-position: top;">
+                            <h3>Kamal Energy</h3>
+                            <p style="font-weight: 600; color: var(--dark-green); ">
+                                Type: Green Energy Provider
+                            </p>
+                            <p>
+                                Offers residential solar panel setups.<br>
+                                <strong>Location:</strong> 213 Green Way, City<br>
+                                <strong>Phone:</strong> 0300-4567890
+                            </p>
+                            <a href="tel:03004567890" class="btn btn-secondary">Contact SunRay</a>
+                        </article>
+
+                        <article class="card">
+                            <img src="/Images/Goeen.jpg" alt="E-Bike Icon" class="card-icon">
+                            <h3>Goeen Bikes</h3>
+                            <p style="font-weight: 600; color: var(--dark-green);">
+                                Type: Eco Transport
+                            </p>
+                            <p>
+                                Rents e-bikes for daily commutes.<br>
+                                <strong>Location:</strong> 231 Green Way, City<br>
+                                <strong>Phone:</strong> 0300-7890123
+                            </p>
+                            <a href="tel:03007890123" class="btn btn-secondary">Contact RideGreen</a>
+                        </article>
+
+                        <article class="card">
+                            <img src="/Images/ForestHome.png" alt="Eco Decor Icon" class="card-icon"  style="object-position: left;" >
+                            <h3>Forest Homes</h3>
+                            <p style="font-weight: 600; color: var(--dark-green);">
+                                Type: Art & Decor
+                            </p>
+                            <p>
+                                Handmade home decor from recycled materials.<br>
+                                <strong>Location:</strong> Blue Area, Shop 12<br>
+                                <strong>Phone:</strong> 0300-5554433
+                            </p>
+                            <a href="tel:03005554433" class="btn btn-secondary">Contact ForestHome</a>
+                        </article>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="footer">
+            <div class="container footer-grid">
+            
+                <div class="footer-col about">
+                    <a href="/home.html" class="logo">
+                        <img src="/Images/Logo.png" alt="GreenGround Logo">
+                    </a>
+                    <p>"For a Greener Tomorrow"</p>
+                    <p>&copy; 2025 GreenGround. All rights reserved.</p>
+                </div>
+
+                <div class="footer-col links">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="/home.html">Home</a></li>
+                        <li><a href="/news.html">News</a></li>
+                        <li><a href="/events.html">Events</a></li>
+                        <li><a href="/business.html" class="nav-active">Business</a></li>
+                        <li><a href="/centre.html">Centre</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col newsletter">
+                    <h3>Stay in the Loop</h3>
+                    <p>Get local green news and event updates.</p>
+                    <form class="newsletter-form">
+                        <input type="email" placeholder="Enter your email...">
+                        <button type="submit" class="btn btn-primary">Subscribe</button>
+                    </form>
+                </div>
+            </div>
+        </footer>
+    </div>
+</body>
+</html>

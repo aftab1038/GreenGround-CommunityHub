@@ -1,0 +1,739 @@
+
+/* global styles and variable*/
+:root {
+    /* color scheme */
+    --dark-green: #2f8b2f;      
+    --light-green: #65d14a;     
+    --text-color: #5f8b57;      
+    --beige: #b3e4a8;           
+    --white: #FFFFFF;           
+    --black: #000000;
+
+    --font-family: sans-serif;
+    --border-radius: 12px;
+    --shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    
+    --body-bg: #fdfdfa; 
+}
+
+body {
+    font-family: var(--font-family);
+    margin: 0;
+    padding: 0;
+}
+
+/* Hide the dark mode toggle checkbox */
+#theme-toggle {
+    opacity: 0;
+    width: 0;
+    height: 0;
+    position: absolute;
+}
+
+/* Main page wrapper for dark mode logic */
+.page-wrapper {
+    background-color: var(--body-bg);
+    color: var(--text-color);
+    line-height: 1.6;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+/* Global container for centering content */
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* Global Typography & Links */
+h1, h2, h3 {
+    color: var(--dark-green);
+    font-weight: 600;
+    transition: color 0.3s;
+}
+
+a {
+    text-decoration: none;
+    color: var(--dark-green);
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+/* buttons style */
+.btn {
+    display: inline-block;
+    padding: 12px 24px;
+    border-radius: var(--border-radius);
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.btn-primary {
+    background-color: var(--light-green);
+    color:var(--black);
+    border: 2px solid var(--light-green);
+}
+
+.btn-primary:hover {
+    background-color: var(--dark-green);
+    color: var(--white);
+    border-color: var(--dark-green);
+    transform: translateY(-3px);
+}
+
+.btn-secondary {
+    background-color: transparent;
+    color: var(--dark-green);
+    border: 2px solid var(--dark-green);
+}
+
+.btn-secondary:hover {
+    background-color: var(--dark-green);
+    color: var(--white);
+    transform: translateY(-3px);
+}
+
+
+/* navigation bar */
+.navbar {
+    background-color: var(--black);
+    opacity: 0.9;
+    padding: 15px 0;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    transition: background-color 0.3s;
+}
+
+.navbar .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--dark-green);
+}
+
+.logo img {
+    height: 0.7in;
+    width: 2.16in;
+    margin-right: 10px;
+}
+
+/* Wrapper for nav and toggle */
+.nav-right {
+    display: flex;
+    align-items: center;
+}
+
+.nav-links ul {
+    list-style: none;
+    display: flex;
+    margin: 0;
+    padding: 0;
+}
+
+.nav-links li {
+    margin-left: 30px;
+}
+
+.nav-links a {
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+.nav-links a:hover, .nav-links a.nav-active {
+    color: var(--light-green);
+    border-bottom: 2px solid var(--light-green);
+    padding-bottom: 5px;
+}
+
+/* theme toggle switch*/
+.theme-switch {
+    position: relative;
+    display: inline-block;
+    width: 50px; /* Reduced width */
+    height: 26px; /* Reduced height */
+    margin-left: 30px;
+}
+
+/* This is now the label */
+.slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: var(--dark-green); /* Switch background */
+    border-radius: 26px;
+    transition: 0.4s;
+}
+
+.slider:before {
+    position: absolute;
+    content: "";
+    height: 20px; 
+    width: 20px;  
+    left: 3px;    
+    bottom: 3px; 
+    background-color: rgb(0, 0, 0);
+    border-radius: 50%;
+    transition: 0.4s;
+    opacity: 1;
+}
+.slider::after {
+    position: absolute;
+    content: "";
+    height: 20px; 
+    width: 20px; 
+    left: 3px;   
+    bottom: 3px;  
+    background-color: rgb(255, 255, 255);
+    border-radius: 50%;
+    transition: 0.4s;
+    opacity: 0;
+}
+
+
+/* Change slider when the *hidden* checkbox is checked */
+#theme-toggle:checked + .page-wrapper .slider {
+    background-color: var(--light-green);
+}
+
+#theme-toggle:checked + .page-wrapper .slider:before {
+    transform: translateX(24px);
+    opacity: 0;
+}
+
+#theme-toggle:checked + .page-wrapper .slider::after {
+    transform: translateX(24px);
+    opacity: 1;
+}
+
+
+/* hero section (home page)*/
+.hero {
+    background-image: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('/Images/Banner1.jpg');
+    background-size:cover ;
+    background-position: center top 20%;
+    height: 620px;;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: var(--white);
+    padding: 0 20px;
+}
+
+.hero-content {
+    max-width: 800px;
+}
+
+.hero h1 {
+    font-size: 3rem;
+    color: var(--white);
+    margin-bottom: 10px;
+    font-weight: 700;
+}
+
+.hero p {
+    font-size: 1.25rem;
+    margin-bottom: 30px;
+    font-weight: 300;
+}
+
+/* intro (our purpose) column section*/
+.intro {
+    padding: 80px 0;
+    background-color: var(--white);
+    transition: background-color 0.3s;
+}
+
+.intro-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+}
+
+.intro-text h2 {
+    font-size: 2.5rem;
+    margin-bottom: 20px;
+}
+
+.intro-text p {
+    margin-bottom: 20px;
+}
+
+.intro-image img {
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow);
+}
+
+
+/* content section (TIPS, HIGHLIGHTS) */
+.highlights, .tips {
+    padding: 80px 0;
+    background-color: var(--body-bg); 
+    text-align: center;
+    transition: background-color 0.3s;
+}
+
+.highlights h2, .tips h2 {
+    font-size: 2.5rem;
+    margin-bottom: 60px;
+}
+
+.tips-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);  
+    gap: 30px;
+}
+
+/* cards component */
+.card {
+    background: var(--white);
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow);
+    padding: 40px;
+    text-align: center;
+    transition: all 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+}
+
+.card-icon {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    margin-bottom: 20px;
+}
+
+.card h3 {
+    font-size: 1.5rem;
+    margin-bottom: 15px;
+}
+
+.card p {
+    margin-bottom: 25px;
+}
+
+/* scrolling Section (homepage)*/
+.scroller {
+    overflow: hidden;
+    /* fade effect at the edges */
+    mask: linear-gradient(90deg, transparent, white 20%, white 80%, transparent);
+}
+
+.scroller-inner {
+    display: flex;
+    width: max-content;
+    gap: 30px;
+    animation: scroll 30s linear infinite; 
+    /* size of picture use in scroller*/
+    .card-pics {
+    width: 200px;
+    height: 150px;
+    border-radius: var(--border-radius);
+    margin-bottom: 10px; 
+}
+}
+
+.scroller-inner:hover {
+    animation-play-state: paused; 
+}
+
+
+.scroller-inner .card {
+    width: 350px; 
+}
+
+@keyframes scroll {
+    0% {
+        transform: translateX(0);
+    }
+    100% {
+        /* Move left by 50% of the total width. */
+        transform: translateX(-50%);
+    }
+}
+
+/* 2. news pages style */
+.news-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 30px;
+}
+
+.news-card {
+    background: var(--white);
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow);
+    transition: all 0.3s ease;
+    text-align: left;
+    overflow: hidden; 
+}
+
+.news-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+}
+
+.news-card img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    display: block;
+}
+
+.news-card .card-content {
+    padding: 30px;
+}
+
+.news-card h3 {
+    font-size: 1.5rem;
+    margin-bottom: 10px;
+}
+
+.news-card .short-desc {
+    font-size: 1rem;
+    line-height: 1.5;
+    margin-bottom: 15px;
+}
+
+/* 5. THE "EXPAND ON HOVER" LOGIC */
+.news-card .more {
+    opacity: 0;
+    max-height: 0;
+    overflow: hidden;
+    transition: all 0.8s ease-in-out; 
+    font-size: 0.95rem;
+    line-height: 1.6;
+    color: var(--text-color);
+}
+
+.news-card:hover .more {
+    opacity: 1;
+    max-height: 400px;
+}
+
+
+/* 3. events page style */
+.event-full-card {
+   
+    background: var(--white);
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow);
+    transition: all 0.3s ease;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 30px;
+    padding: 30px;
+    margin-bottom: 30px; 
+}
+
+.event-full-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+}
+
+.event-card-image img {
+    width: 100%;
+    border-radius: var(--border-radius);
+}
+
+.event-card-details {
+    text-align: left;
+}
+
+.event-card-details .event-subtitle {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--light-green);
+    margin-bottom: 5px;
+}
+
+.event-card-details .event-title {
+    font-size: 2rem;
+    margin-bottom: 15px;
+}
+
+.event-card-details .event-info {
+    font-size: 1rem;
+    line-height: 1.6;
+    margin-bottom: 15px;
+    border-left: 4px solid var(--light-green);  /*broder line in date and location */
+    padding-left: 10px;
+}
+
+.event-card-details p {
+    margin-bottom: 25px; 
+}
+
+
+.event-full-card:nth-of-type(even) .event-card-image {
+    order: 2;
+}
+.event-full-card:nth-of-type(even) .event-card-details {
+    order: 1;
+}
+
+/* 5. resouces centre page style */
+.resource-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); 
+    gap: 30px;
+}
+
+.resource-grid .card p strong {
+    color: var(--dark-green);
+    font-weight: 600;
+    display: inline-block;
+}
+
+.resource-grid .card ul {
+    padding-left: 20px;
+    margin-bottom: 15px;
+}
+
+.resource-grid .card li {
+    margin-bottom: 0px;
+}
+
+.resource-grid .card ul a {
+    color: var(--dark-green);
+    font-weight: 600;
+    text-decoration: underline;
+}
+
+.resource-grid .card ul a:hover {
+    color: var(--light-green);
+}
+
+.resource-grid .card .info-img {
+    width: 100%;
+    border-radius: var(--border-radius);
+    margin-top: 0px;
+}
+
+/* 6. contact pages style*/
+.contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr; /* Make form slightly larger */
+    gap: 60px;
+    align-items: flex-start; /* Align to top */
+}
+
+.contact-details h3 {
+    font-size: 1.8rem;
+    margin-bottom: 20px;
+}
+
+.contact-details p {
+    font-size: 1.1rem;
+    line-height: 1.8;
+}
+
+.contact-details strong {
+    color: var(--dark-green);
+}
+
+/* Style the form container to look like a card */
+.contact-form {
+    background: var(--white);
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow);
+    padding: 40px;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    font-weight: 600;   /*semibold*/
+    margin-bottom: 8px;
+    color: var(--dark-green);
+}
+
+/* Style for text inputs and textarea */
+.form-group input, .form-group textarea {
+    width: 100%;
+    padding: 12px;
+    border: 2px solid var(--beige);
+    border-radius: var(--border-radius);
+    font-family: var(--font-family);
+    font-size: 1rem;
+    box-sizing: border-box; /* Important for 100% width */
+    background: var(--body-bg);
+    color: var(--text-color);
+}
+
+.form-group textarea {
+    min-height: 150px;
+    resize: vertical;
+}
+
+.submit-btn {
+    width: 100%;
+}
+
+
+/* footor */
+.footer {
+    background-color: var(--black);
+    opacity: 0.9;
+    color: var(--dark-green); 
+    padding: 60px 0;
+    transition: background-color 0.3s;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 40px;
+}
+
+.footer .logo {
+    color: var(--white);
+    font-size: 1.5rem;
+    margin-bottom: 15px;
+}
+
+.footer .logo img {
+    border: 1px solid var(--dark-green);
+    padding: 4px;
+    padding-left: 10px;
+    padding-right: 10px;
+}
+
+.footer-col p {
+    margin-bottom: 15px;
+    opacity: 0.8;
+}
+
+.footer-col h3 {
+    color: var(--white);
+    margin-bottom: 20px;
+    font-size: 1.2rem;
+}
+
+.footer-col ul {
+    list-style: none;
+    padding: 0;
+}
+
+.footer-col li {
+    margin-bottom: 10px;
+    line-height: 1;
+}
+
+.footer-col a {
+    color: var(--dark-green);
+    opacity: 0.8;
+    transition: opacity 0.3s ease;
+}
+
+.footer-col a:hover {
+    color: var(--light-green);
+    opacity: 1;
+}
+
+.newsletter-form {
+    display: flex;
+}
+
+.newsletter-form input {
+    flex: 1;
+    padding: 12px;
+    border: none;
+    border-radius: var(--border-radius) 0 0 var(--border-radius);
+    font-family: var(--font-family);
+}
+
+.newsletter-form button {
+    border-radius: 0 var(--border-radius) var(--border-radius) 0;
+    border: none;
+    cursor: pointer;
+}
+
+
+/* Dark mode style */
+/* color changes */
+#theme-toggle:checked ~ .page-wrapper {
+    --dark-green: #b3e4a8;
+    --light-green: #65d14a;
+    --text-color: #b3e4a8;
+    --beige: #1f2b1d;
+    --white: #2a332a;
+    --body-bg: #1a2218;
+    --shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+#theme-toggle:checked ~ .page-wrapper .hero {
+    color: var(--dark-green);
+}
+#theme-toggle:checked ~ .page-wrapper h1 {
+    color: var(--dark-green);
+}
+
+#theme-toggle:checked ~ .page-wrapper .footer {
+    background-color: var(--black);
+    opacity: 0.9;
+    color: var(--dark-green); 
+}
+
+#theme-toggle:checked ~ .page-wrapper .footer-col a {
+    color: var(--text-color);
+}
+
+#theme-toggle:checked ~ .page-wrapper .footer-col h3 {
+    color: #fdfdfa;
+}
+
+#theme-toggle:checked ~ .page-wrapper .footer .logo {
+    color: var(--white);
+}
+
+#theme-toggle:checked ~ .page-wrapper .btn-primary {
+    background-color: var(--light-green);
+    color: #1a2218;
+    border-color: var(--light-green);
+}
+
+#theme-toggle:checked ~ .page-wrapper .btn-primary:hover {
+    background-color: var(--dark-green);
+    color: #1a2218;
+    border-color: var(--dark-green);
+}
+
+#theme-toggle:checked ~ .page-wrapper .btn-secondary {
+    color: var(--dark-green);
+    border-color: var(--light-green);
+}
+
+#theme-toggle:checked ~ .page-wrapper .btn-secondary:hover {
+    background-color: var(--light-green);
+    color: #1a2218;
+}
+
+#theme-toggle:checked ~ .page-wrapper .newsletter-form input {
+    background-color: #333;
+    color: var(--text-color);
+    border: 1px solid var(--text-color);
+}

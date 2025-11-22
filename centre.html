@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resource Center</title>
+    
+    <link rel="stylesheet" href="style.css">
+    
+</head>
+<body>
+    <input type="checkbox" id="theme-toggle">
+    <div class="page-wrapper">
+        <header class="navbar">
+            <div class="container">
+
+                <a href="/home.html" class="logo">
+                    <img src="/Images/Logo.png" alt="GreenGround Logo">
+                </a>
+
+                <div class="nav-right">
+                    <nav class="nav-links">
+                        <ul>
+                            <li><a href="/home.html">Home</a></li>
+                            <li><a href="/news.html">News</a></li>
+                            <li><a href="/events.html">Events</a></li>
+                            <li><a href="/business.html">Business</a></li>
+                            <li><a href="/centre.html" class="nav-active">Centre</a></li>
+                            <li><a href="/contact.html">Contact</a></li>
+                        </ul>
+                    </nav>
+
+                    <div class="theme-switch">
+                        <label for="theme-toggle" class="slider"></label>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <main>
+            <section class="hero" style="background-image: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('/Images/ResourcesBanner.png'); background-position: center top 70%; height: 600px;">
+                <div class="hero-content" style="text-align: left;">
+                    <h1 style="margin-bottom: 5px;">Resource Center</h1>
+                    <p>Essential Guides for Sustainable Living</p>
+                    <div style="text-align: center;">
+                        <a href="#resource-grid" class="btn btn-primary" style="padding: 12px 42px;">See Guides</a>
+                    </div>
+                    
+                </div>
+            </section>
+
+            <section class="tips" id="resource-grid"> 
+                <div class="container">
+                    <h2>Resources Directory</h2>
+                    <div class="resource-grid">
+                        <article class="card" style="text-align: left;">
+                            <h2 style="font-size: 1.5rem; line-height: 0;">Composting Guide</h2>
+                            <p>Turn kitchen waste into soil with a simple step-by-step PDF guide.</p>
+                            <div style="text-align: center;">
+                                <a href="/Images/CompostingGuide.pdf" class="btn btn-secondary" download>Download PDF</a>
+                            </div>
+                        </article>
+
+                        <article class="card" style="text-align: left;">
+                            <h2 style="font-size: 1.5rem; line-height: 0;">Recycling Categories</h2>
+                            <p>Learn which materials can be recycled in your community.</p>
+                            <img src="Images/recycling-info.png" class="info-img" alt="Recycling categories infographic">
+                        </article>
+
+                        <article class="card" style="text-align: left;">
+                            <h2 style="font-size: 1.5rem; line-height: 1; margin-top: 8px;">Water & Energy Conservation</h2>
+                            <p><strong>Water Saving Habits</strong></p>
+                            <ul>
+                                <li>Fix leaking taps immediately.</li>
+                                <li>Reuse greywater for plants.</li>
+                            </ul>
+                            <p><strong>Energy Saving Tips</strong></p>
+                            <ul>
+                                <li>Switch to LED bulbs.</li>
+                                <li>Unplug unused chargers.</li>
+                                <li>Consider solar options.</li>
+                            </ul>
+                        </article>
+
+                        <article class="card" style="text-align: left;">
+                            <h2 style="font-size: 1.5rem; line-height: 0;">Official Resources</h2>
+                            <p>Trusted external links from environmental organizations.</p>
+                            <ul>
+                                <li><a href="https://environment.gov.pk/">Pakistan Environmental Protection Agency</a></li>
+                                <li><a href="https://www.wwfpak.org/">WWF Pakistan</a></li>
+                            </ul>
+                        </article>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="footer">
+            <div class="container footer-grid"> 
+                <div class="footer-col">    <!--about in footer -->
+                    <a href="/home.html" class="logo">
+                        <img src="/Images/Logo.png" alt="GreenGround Logo">
+                    </a>
+                    <p>"For a Greener Tomorrow"</p>
+                    <p>&copy; 2025 GreenGround. All rights reserved.</p>
+                </div>
+
+                <div class="footer-col">    <!--Links in footer -->
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="/home.html">Home</a></li>
+                        <li><a href="/news.html">News</a></li>
+                        <li><a href="/events.html">Events</a></li>
+                        <li><a href="/business.html">Business</a></li>
+                        <li><a href="/centre.html">Centre</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">     <!--newsletter in footer -->
+                    <h3>Stay in the Loop</h3>
+                    <p>Get local green news and event updates.</p>
+                    <form class="newsletter-form">
+                        <input type="email" placeholder="Enter your email...">
+                        <button type="submit" class="btn btn-primary">Subscribe</button>
+                    </form>
+                </div>
+            </div>
+        </footer>
+    </div> 
+</body>
+</html>
